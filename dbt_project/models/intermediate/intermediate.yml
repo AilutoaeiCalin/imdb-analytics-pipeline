@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_title_crew
+    description: Deduplicated title-person-role rows from title.crew and title.principals.
+    columns:
+      - name: title_id
+        data_tests: [not_null]
+      - name: person_id
+        data_tests: [not_null]
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['director', 'writer', 'actor']
+
+  - name: int_person_known_for
+    description: Exploded knownForTitles values at one row per person and known-for title.
+    columns:
+      - name: person_id
+        data_tests: [not_null]
+      - name: known_for_title_id
+        data_tests: [not_null]
+

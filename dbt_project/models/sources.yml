@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw_imdb
+    description: Scoped IMDb non-commercial datasets registered as DuckDB views over Parquet.
+    schema: raw
+    tables:
+      - name: title_basics
+        description: Core descriptive attributes for the selected titles.
+      - name: title_ratings
+        description: Current rating and vote count for each selected title.
+      - name: title_crew
+        description: Pipe-delimited directors and writers per title.
+      - name: title_principals
+        description: Principal people and their categories per title.
+      - name: name_basics
+        description: Core person attributes for people referenced by selected titles.
+      - name: title_akas
+        description: Localized alternative titles.
+

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_title_basics
+    description: One row per selected title; renaming, casting and null handling only.
+    columns:
+      - name: title_id
+        data_tests: [not_null, unique]
+      - name: primary_title
+        data_tests: [not_null]
+
+  - name: stg_title_ratings
+    description: One row per rated title in the selected catalog.
+    columns:
+      - name: title_id
+        data_tests: [not_null, unique]
+      - name: average_rating
+        data_tests: [not_null]
+      - name: num_votes
+        data_tests: [not_null]
+
+  - name: stg_title_crew
+    columns:
+      - name: title_id
+        data_tests: [not_null, unique]
+
+  - name: stg_title_principals
+    columns:
+      - name: title_id
+        data_tests: [not_null]
+      - name: person_id
+        data_tests: [not_null]
+
+  - name: stg_name_basics
+    columns:
+      - name: person_id
+        data_tests: [not_null, unique]
+
+  - name: stg_title_akas
+    columns:
+      - name: title_id
+        data_tests: [not_null]
+
+  - name: stg_title_genres
+    description: Many-to-many title-to-genre bridge produced by exploding the pipe/comma-delimited genres field.
+    columns:
+      - name: title_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_title_basics')
+                field: title_id
+      - name: genre_name
+        data_tests: [not_null]
+

@@ -1,0 +1,51 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.codex/
+.claude/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+*.pem
+*.key
+*.bak
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.tsv
+*.tsv.gz
+!fixtures/imdb/*.tsv.gz
+security-reports/
+
+# Generated IMDb data and local warehouse
+raw/*
+!raw/.gitkeep
+warehouse.duckdb
+warehouse.duckdb.wal
+warehouse_airflow.duckdb
+warehouse_airflow.duckdb.wal
+warehouse_*_check.duckdb
+warehouse_*_check.duckdb.wal
+raw_*_check/
+
+# dbt outputs
+dbt_project/.user.yml
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Airflow local state
+airflow_home/
+airflow.db
+logs/
+
+# Documentation QA intermediates
+docs/rendered/
+docs/rendered_*/
+docs/_generated/

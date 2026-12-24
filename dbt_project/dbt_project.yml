@@ -1,0 +1,27 @@
+name: imdb_analytics
+version: 1.0.0
+config-version: 2
+
+profile: imdb_analytics
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  imdb_analytics:
+    staging:
+      +materialized: view
+      +tags: ["staging"]
+    intermediate:
+      +materialized: view
+      +tags: ["intermediate"]
+    marts:
+      +materialized: table
+      +tags: ["mart"]
+
+snapshots:
+  imdb_analytics:
+    +target_schema: snapshots
