@@ -200,4 +200,4 @@ Ingestion rebuilds the scoped Parquet files on each run. Snapshot history starts
 
 ## Author
 
-**Călin Ailuțoaei** developed this student project during a Data Engineering summer practice at Levi9 Technology Services. Source data is provided by IMDb. [GitHub](https://github.com/AilutoaeiCalin) · [LinkedIn](https://www.linkedin.com/in/calin-ailutoaei-3747a4261)
+I developed this project during a Data Engineering summer practice at Levi9 Technology Services. Source data is provided by IMDb. [GitHub](https://github.com/AilutoaeiCalin) · [LinkedIn](https://www.linkedin.com/in/calin-ailutoaei-3747a4261)
